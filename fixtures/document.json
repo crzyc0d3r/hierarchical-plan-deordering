@@ -1,0 +1,75 @@
+{
+  "initial": [
+    "draft"
+  ],
+  "goal": [
+    "delivered"
+  ],
+  "actions": [
+    {
+      "id": "review",
+      "pre": [
+        "draft"
+      ],
+      "add": [
+        "reviewed"
+      ]
+    },
+    {
+      "id": "format",
+      "pre": [
+        "draft"
+      ],
+      "add": [
+        "formatted"
+      ]
+    },
+    {
+      "id": "bind",
+      "pre": [
+        "reviewed",
+        "formatted"
+      ],
+      "add": [
+        "ready"
+      ]
+    },
+    {
+      "id": "send",
+      "pre": [
+        "ready"
+      ],
+      "add": [
+        "delivered"
+      ]
+    }
+  ],
+  "root": "assemble",
+  "methods": [
+    {
+      "id": "assemble",
+      "children": [
+        "prepare",
+        "bind",
+        "send"
+      ],
+      "before": [
+        [
+          "prepare",
+          "bind"
+        ],
+        [
+          "bind",
+          "send"
+        ]
+      ]
+    },
+    {
+      "id": "prepare",
+      "children": [
+        "review",
+        "format"
+      ]
+    }
+  ]
+}

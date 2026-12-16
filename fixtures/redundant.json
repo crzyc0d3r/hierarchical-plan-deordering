@@ -1,0 +1,43 @@
+{
+  "initial": [],
+  "goal": [
+    "finished"
+  ],
+  "actions": [
+    {
+      "id": "A",
+      "name": "prepare",
+      "add": [
+        "ready"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "prepare",
+      "add": [
+        "ready"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "finish",
+      "pre": [
+        "ready"
+      ],
+      "add": [
+        "finished"
+      ]
+    }
+  ],
+  "root": "job",
+  "methods": [
+    {
+      "id": "job",
+      "children": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ]
+}

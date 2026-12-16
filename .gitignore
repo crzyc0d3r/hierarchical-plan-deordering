@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+*.db
+*.db-*
+.repo-meta.json
+.coverage
+data/
+output/
+outputs/
+build/
+dist/
+*.log
