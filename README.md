@@ -50,15 +50,7 @@ Pass a UTF-8 JSON file with `--input`. The following plan deliberately requires 
 
 ## How it works
 
-```mermaid
-flowchart TD
-    A["Trace and decomposition"] --> B["Validate and expand method constraints"]
-    B --> C["Fast conflict filter"]
-    B --> D["Exact search over forward pairs"]
-    C --> E["Audit every enabled next step"]
-    D --> E
-    E --> F["Explain retained edges or show a counterexample"]
-```
+![A fast conflict filter and an exact search both feed a full audit of the enabled next steps.](docs/architecture.svg)
 
 **Fast mode** preserves method constraints and orders pairs that interact through supply, removal or competing effects. It extends HTN-PRF with symmetric interference checks. For example, a deletion followed by restoration must remain ordered when reversing them would destroy the goal. This conservative rule may keep redundant suppliers.
 
